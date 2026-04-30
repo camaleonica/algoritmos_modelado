@@ -1,0 +1,559 @@
+{
+  "raices_biseccion": [
+    {
+      "label": "3a · √x−cos(x)=0 [0,1]",
+      "enunciado": "Aplique bisección para hallar la raíz de f(x)=√x−cos(x)=0 en [0,1] con tolerancia 10⁻³.",
+      "params": {"funcion": "sqrt(x) - cos(x)", "a": "0", "b": "1", "tolerancia": "1e-3"}
+    },
+    {
+      "label": "3b · x−2^(−x)=0 [0,1]",
+      "enunciado": "Aplique bisección para f(x)=x−2^(−x)=0 en [0,1] con tolerancia 10⁻³.",
+      "params": {"funcion": "x - 2**(-x)", "a": "0", "b": "1", "tolerancia": "1e-3"}
+    },
+    {
+      "label": "3c · e^x−x²+3x−2=0 [0,1]",
+      "enunciado": "Aplique bisección para f(x)=eˣ−x²+3x−2=0 en [0,1] con tolerancia 10⁻³.",
+      "params": {"funcion": "exp(x) - x**2 + 3*x - 2", "a": "0", "b": "1", "tolerancia": "1e-3"}
+    },
+    {
+      "label": "3d · x³−x−1=0 [1,2]",
+      "enunciado": "Aplique bisección para f(x)=x³−x−1=0 en [1,2] con tolerancia 10⁻³.",
+      "params": {"funcion": "x**3 - x - 1", "a": "1", "b": "2", "tolerancia": "1e-3"}
+    },
+    {
+      "label": "3e · x·sin(x)−1=0 [0,2]",
+      "enunciado": "Aplique bisección para f(x)=x·sin(x)−1=0 en [0,2] con tolerancia 10⁻³.",
+      "params": {"funcion": "x * sin(x) - 1", "a": "0", "b": "2", "tolerancia": "1e-3"}
+    },
+    {
+      "label": "4a · x⁴−2x³−4x²+4x+4 [−2,−1]",
+      "enunciado": "Aplique bisección para f(x)=x⁴−2x³−4x²+4x+4=0 en [−2,−1] con tolerancia 10⁻².",
+      "params": {"funcion": "x**4 - 2*x**3 - 4*x**2 + 4*x + 4", "a": "-2", "b": "-1", "tolerancia": "1e-2"}
+    },
+    {
+      "label": "4b · x⁴−2x³−4x²+4x+4 [0,2]",
+      "enunciado": "Aplique bisección para f(x)=x⁴−2x³−4x²+4x+4=0 en [0,2] con tolerancia 10⁻².",
+      "params": {"funcion": "x**4 - 2*x**3 - 4*x**2 + 4*x + 4", "a": "0", "b": "2", "tolerancia": "1e-2"}
+    },
+    {
+      "label": "4c · x⁴−2x³−4x²+4x+4 [2,3]",
+      "enunciado": "Aplique bisección para f(x)=x⁴−2x³−4x²+4x+4=0 en [2,3] con tolerancia 10⁻².",
+      "params": {"funcion": "x**4 - 2*x**3 - 4*x**2 + 4*x + 4", "a": "2", "b": "3", "tolerancia": "1e-2"}
+    },
+    {
+      "label": "5a · x·e^x−1=0 [0,1]",
+      "enunciado": "Aplique bisección para f(x)=x·eˣ−1=0 en [0,1] con tolerancia 10⁻⁴.",
+      "params": {"funcion": "x * exp(x) - 1", "a": "0", "b": "1", "tolerancia": "1e-4"}
+    },
+    {
+      "label": "5b · cos(x)−x=0 [0,π/2]",
+      "enunciado": "Aplique bisección para f(x)=cos(x)−x=0 en [0,π/2] con tolerancia 10⁻⁴.",
+      "params": {"funcion": "cos(x) - x", "a": "0", "b": "1.5708", "tolerancia": "1e-4"}
+    },
+    {
+      "label": "5c · ln(x)+x−2=0 [1,2]",
+      "enunciado": "Aplique bisección para f(x)=ln(x)+x−2=0 en [1,2] con tolerancia 10⁻⁴.",
+      "params": {"funcion": "log(x) + x - 2", "a": "1", "b": "2", "tolerancia": "1e-4"}
+    }
+  ],
+  "raices_puntofijo": [
+    {
+      "label": "g(x)=e^(−x), x₀=0.5",
+      "enunciado": "Use iteración de punto fijo con g(x)=e^(−x) y x₀=0.5 para resolver e^(−x)−x=0.",
+      "params": {"funcion_g": "exp(-x)", "x0": "0.5", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "g(x)=cos(x), x₀=1",
+      "enunciado": "Use iteración de punto fijo con g(x)=cos(x) y x₀=1 para resolver cos(x)−x=0.",
+      "params": {"funcion_g": "cos(x)", "x0": "1", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "g(x)=√(3x−2), x₀=2",
+      "enunciado": "Use iteración de punto fijo con g(x)=√(3x−2) y x₀=2 para resolver x²−3x+2=0.",
+      "params": {"funcion_g": "sqrt(3*x - 2)", "x0": "2", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "g(x)=ln(x+1), x₀=0.5",
+      "enunciado": "Use iteración de punto fijo con g(x)=ln(x+1) y x₀=0.5 para resolver e^x−x−1=0.",
+      "params": {"funcion_g": "log(x + 1)", "x0": "0.5", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "g(x)=(x+2/x)/2, x₀=1",
+      "enunciado": "Use iteración de punto fijo con g(x)=(x+2/x)/2 y x₀=1 para hallar √2 (raíz de x²−2=0).",
+      "params": {"funcion_g": "(x + 2/x) / 2", "x0": "1", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "g(x)=x²+x−3, x₀=1",
+      "enunciado": "Use iteración de punto fijo con g(x)=x²+x−3 y x₀=1. ¿Converge? ¿Por qué?",
+      "params": {"funcion_g": "x**2 + x - 3", "x0": "1", "tolerancia": "1e-4", "max_iter": "20"}
+    },
+    {
+      "label": "g(x)=3/(x+2), x₀=1",
+      "enunciado": "Use iteración de punto fijo con g(x)=3/(x+2) y x₀=1 para resolver x²+2x−3=0.",
+      "params": {"funcion_g": "3 / (x + 2)", "x0": "1", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "g(x)=(x²+3)/4, x₀=1",
+      "enunciado": "Use iteración de punto fijo con g(x)=(x²+3)/4 y x₀=1 para resolver 4x−x²−3=0.",
+      "params": {"funcion_g": "(x**2 + 3) / 4", "x0": "1", "tolerancia": "1e-6"}
+    }
+  ],
+  "raices_aitken": [
+    {
+      "label": "g(x)=cos(x), x₀=0.5",
+      "enunciado": "Aplique Aitken Δ² con g(x)=cos(x) y x₀=0.5. Compare velocidad con punto fijo.",
+      "params": {"funcion_g": "cos(x)", "x0": "0.5", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "g(x)=e^(−x), x₀=1",
+      "enunciado": "Aplique Aitken Δ² con g(x)=e^(−x) y x₀=1.",
+      "params": {"funcion_g": "exp(-x)", "x0": "1", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "g(x)=√(3x−2), x₀=2",
+      "enunciado": "Aplique Aitken Δ² con g(x)=√(3x−2) y x₀=2.",
+      "params": {"funcion_g": "sqrt(3*x - 2)", "x0": "2", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "g(x)=(x+2/x)/2, x₀=1.5",
+      "enunciado": "Aplique Aitken Δ² con g(x)=(x+2/x)/2 y x₀=1.5 para hallar √2.",
+      "params": {"funcion_g": "(x + 2/x) / 2", "x0": "1.5", "tolerancia": "1e-10"}
+    },
+    {
+      "label": "g(x)=ln(x+1), x₀=0.5",
+      "enunciado": "Aplique Aitken Δ² con g(x)=ln(x+1) y x₀=0.5.",
+      "params": {"funcion_g": "log(x + 1)", "x0": "0.5", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "g(x)=3/(x+2), x₀=1",
+      "enunciado": "Aplique Aitken Δ² con g(x)=3/(x+2) y x₀=1.",
+      "params": {"funcion_g": "3 / (x + 2)", "x0": "1", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "g(x)=(x²+3)/4, x₀=2",
+      "enunciado": "Aplique Aitken Δ² con g(x)=(x²+3)/4 y x₀=2.",
+      "params": {"funcion_g": "(x**2 + 3) / 4", "x0": "2", "tolerancia": "1e-8"}
+    }
+  ],
+  "raices_newton": [
+    {
+      "label": "3a · √x−cos(x)=0, x₀=0.5",
+      "enunciado": "Aplique Newton-Raphson a f(x)=√x−cos(x)=0 con x₀=0.5 y tol=10⁻⁶.",
+      "params": {"funcion": "sqrt(x) - cos(x)", "x0": "0.5", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "3b · x−2^(−x)=0, x₀=0.5",
+      "enunciado": "Aplique Newton-Raphson a f(x)=x−2^(−x)=0 con x₀=0.5 y tol=10⁻⁶.",
+      "params": {"funcion": "x - 2**(-x)", "x0": "0.5", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "3c · e^x−x²+3x−2=0, x₀=0",
+      "enunciado": "Aplique Newton-Raphson a f(x)=eˣ−x²+3x−2=0 con x₀=0 y tol=10⁻⁶.",
+      "params": {"funcion": "exp(x) - x**2 + 3*x - 2", "x0": "0", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "3d · x³−x−1=0, x₀=1.5",
+      "enunciado": "Aplique Newton-Raphson a f(x)=x³−x−1=0 con x₀=1.5 y tol=10⁻⁶.",
+      "params": {"funcion": "x**3 - x - 1", "x0": "1.5", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "4a · x⁴−2x³−4x²+4x+4 [−2,−1], x₀=−1.5",
+      "enunciado": "Aplique Newton-Raphson a f(x)=x⁴−2x³−4x²+4x+4=0 con x₀=−1.5.",
+      "params": {"funcion": "x**4 - 2*x**3 - 4*x**2 + 4*x + 4", "x0": "-1.5", "tolerancia": "1e-6"}
+    },
+    {
+      "label": "5a · x·e^x−1=0, x₀=0.5",
+      "enunciado": "Aplique Newton-Raphson a f(x)=x·eˣ−1=0 con x₀=0.5 y tol=10⁻⁸.",
+      "params": {"funcion": "x * exp(x) - 1", "x0": "0.5", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "cos(x)−x=0, x₀=0.7",
+      "enunciado": "Aplique Newton-Raphson a f(x)=cos(x)−x=0 con x₀=0.7 y tol=10⁻⁸.",
+      "params": {"funcion": "cos(x) - x", "x0": "0.7", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "ln(x)+x−2=0, x₀=1.5",
+      "enunciado": "Aplique Newton-Raphson a f(x)=ln(x)+x−2=0 con x₀=1.5 y tol=10⁻⁸.",
+      "params": {"funcion": "log(x) + x - 2", "x0": "1.5", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "x³−2x−5=0, x₀=2",
+      "enunciado": "Aplique Newton-Raphson a f(x)=x³−2x−5=0 con x₀=2 (clásico).",
+      "params": {"funcion": "x**3 - 2*x - 5", "x0": "2", "tolerancia": "1e-8"}
+    },
+    {
+      "label": "sin(x)−x/2=0, x₀=2",
+      "enunciado": "Aplique Newton-Raphson a f(x)=sin(x)−x/2=0 con x₀=2.",
+      "params": {"funcion": "sin(x) - x/2", "x0": "2", "tolerancia": "1e-8"}
+    }
+  ],
+  "interpolacion_lagrange": [
+    {
+      "label": "Ej 1 · f(0.3) de tabla [0,0.5,1]",
+      "enunciado": "Dada la tabla: x=[0, 0.5, 1], y=[1, 0.8825, 0.7652], interpole f(0.3) usando Lagrange.",
+      "params": {"x_datos": "0, 0.5, 1", "y_datos": "1, 0.8825, 0.7652", "x_eval": "0.3"}
+    },
+    {
+      "label": "Ej 2 · f(0.3) de tabla seno",
+      "enunciado": "Tabla seno: x=[0, 0.25, 0.5, 0.75], y=[0, 0.2474, 0.4794, 0.6816]. Interpole f(0.3).",
+      "params": {"x_datos": "0, 0.25, 0.5, 0.75", "y_datos": "0, 0.2474, 0.4794, 0.6816", "x_eval": "0.3"}
+    },
+    {
+      "label": "Ej 4 · polinomio grado 2 en x=1.5",
+      "enunciado": "Use Lagrange con los puntos x=[1,2,3], y=[1,4,9] para interpolar en x=1.5 (f(x)=x²).",
+      "params": {"x_datos": "1, 2, 3", "y_datos": "1, 4, 9", "x_eval": "1.5"}
+    },
+    {
+      "label": "Ej 5 · 4 puntos exp en x=0.6",
+      "enunciado": "Use Lagrange con x=[0, 0.5, 1, 1.5], y=[1, 1.6487, 2.7183, 4.4817] para interpolar eˣ en x=0.6.",
+      "params": {"x_datos": "0, 0.5, 1, 1.5", "y_datos": "1, 1.6487, 2.7183, 4.4817", "x_eval": "0.6"}
+    },
+    {
+      "label": "Ej 6 · temperatura en t=2.5",
+      "enunciado": "Tabla de temperaturas: t=[0,1,2,3,4], T=[20,25,29,32,34]. Interpole en t=2.5.",
+      "params": {"x_datos": "0, 1, 2, 3, 4", "y_datos": "20, 25, 29, 32, 34", "x_eval": "2.5"}
+    },
+    {
+      "label": "Ej 7 · ln(x) en x=2.5",
+      "enunciado": "Tabla: x=[2, 2.2, 2.4, 2.6], y=[0.693, 0.788, 0.875, 0.956]. Interpole ln(x) en x=2.5.",
+      "params": {"x_datos": "2, 2.2, 2.4, 2.6", "y_datos": "0.6931, 0.7885, 0.8755, 0.9555", "x_eval": "2.5"}
+    },
+    {
+      "label": "Ej 8 · 3 puntos en x=1.8",
+      "enunciado": "Dados los puntos (1,1), (2,8), (3,27) (f(x)=x³), use Lagrange para estimar f(1.8).",
+      "params": {"x_datos": "1, 2, 3", "y_datos": "1, 8, 27", "x_eval": "1.8"}
+    },
+    {
+      "label": "Ej 9 · raíz cuadrada en x=3.5",
+      "enunciado": "Tabla: x=[1,2,3,4,5], y=[1, 1.4142, 1.7321, 2, 2.2361]. Interpole √x en x=3.5.",
+      "params": {"x_datos": "1, 2, 3, 4, 5", "y_datos": "1, 1.4142, 1.7321, 2, 2.2361", "x_eval": "3.5"}
+    }
+  ],
+  "interpolacion_df": [
+    {
+      "label": "Ej 1 · sin(x) en x=π/4",
+      "enunciado": "Use diferencias finitas con h=0.01 para aproximar la derivada de f(x)=sin(x) en x=π/4.",
+      "params": {"funcion": "sin(x)", "x": "0.7854", "h": "0.01"}
+    },
+    {
+      "label": "Ej 2 · e^x en x=0",
+      "enunciado": "Use diferencias finitas con h=0.1 para aproximar f'(0) y f''(0) de f(x)=eˣ.",
+      "params": {"funcion": "exp(x)", "x": "0", "h": "0.1"}
+    },
+    {
+      "label": "Ej 3 · x³ en x=2",
+      "enunciado": "Use diferencias finitas con h=0.05 para aproximar la derivada de f(x)=x³ en x=2. Compare con la exacta f'(2)=12.",
+      "params": {"funcion": "x**3", "x": "2", "h": "0.05"}
+    },
+    {
+      "label": "Ej 4 · ln(x) en x=1",
+      "enunciado": "Use diferencias finitas con h=0.01 para aproximar f'(1) de f(x)=ln(x). Exacta: f'(1)=1.",
+      "params": {"funcion": "log(x)", "x": "1", "h": "0.01"}
+    },
+    {
+      "label": "Ej 5 · cos(x) en x=0",
+      "enunciado": "Use diferencias finitas con h=0.1 para aproximar f'(0) de f(x)=cos(x). Exacta: −sin(0)=0.",
+      "params": {"funcion": "cos(x)", "x": "0", "h": "0.1"}
+    }
+  ],
+  "interpolacion_tabla": [
+    {
+      "label": "Ej velocidad · t=[0,1,2,3,4,5]",
+      "enunciado": "Tabla de posición de un móvil: t=[0,1,2,3,4,5] s, x=[0, 2, 8, 18, 32, 50] m. Calcule velocidad y aceleración.",
+      "params": {"t_datos": "0, 1, 2, 3, 4, 5", "x_datos": "0, 2, 8, 18, 32, 50"}
+    },
+    {
+      "label": "Ej altura libre · t=[0,0.5,1,1.5,2]",
+      "enunciado": "Tabla de caída libre: t=[0, 0.5, 1, 1.5, 2] s, y=[0, 1.225, 4.9, 11.025, 19.6] m. Calcule velocidad y aceleración.",
+      "params": {"t_datos": "0, 0.5, 1, 1.5, 2", "x_datos": "0, 1.225, 4.9, 11.025, 19.6"}
+    }
+  ],
+  "integracion": [
+    {
+      "label": "Ej 1 · ∫(6+3cos x)dx [0,π/2]",
+      "enunciado": "Calcule ∫₀^(π/2) (6+3cos x)dx con n=4 subintervalos. Exacta: F(x)=6x+3sin(x).",
+      "params": {"funcion": "6 + 3*cos(x)", "a": "0", "b": "1.5708", "n": "4", "exacta": "6*x + 3*sin(x)"}
+    },
+    {
+      "label": "Ej 2 · ∫x²dx [0,3]",
+      "enunciado": "Calcule ∫₀³ x² dx con n=6 subintervalos. Exacta: x³/3.",
+      "params": {"funcion": "x**2", "a": "0", "b": "3", "n": "6", "exacta": "x**3 / 3"}
+    },
+    {
+      "label": "Ej 3 · ∫e^x dx [0,2]",
+      "enunciado": "Calcule ∫₀² eˣ dx con n=4 subintervalos. Exacta: eˣ.",
+      "params": {"funcion": "exp(x)", "a": "0", "b": "2", "n": "4", "exacta": "exp(x)"}
+    },
+    {
+      "label": "Ej 4 · ∫x²e^x dx [0,3]",
+      "enunciado": "Calcule ∫₀³ x²eˣ dx con n=4. Valor exacto ≈ 34.945.",
+      "params": {"funcion": "x**2 * exp(x)", "a": "0", "b": "3", "n": "4"}
+    },
+    {
+      "label": "Ej 5 · ∫1/x dx [1,3]",
+      "enunciado": "Calcule ∫₁³ 1/x dx con n=6 subintervalos. Exacta: ln(x).",
+      "params": {"funcion": "1/x", "a": "1", "b": "3", "n": "6", "exacta": "log(x)"}
+    },
+    {
+      "label": "Ej 6 · ∫sin(x)dx [0,π]",
+      "enunciado": "Calcule ∫₀^π sin(x)dx con n=10 subintervalos. Exacta: −cos(x).",
+      "params": {"funcion": "sin(x)", "a": "0", "b": "3.14159", "n": "10", "exacta": "-cos(x)"}
+    },
+    {
+      "label": "Ej 7 · ∫e^(x²)dx [0,1]",
+      "enunciado": "Calcule ∫₀¹ e^(x²) dx con n=4 subintervalos (no tiene antiderivada elemental).",
+      "params": {"funcion": "exp(x**2)", "a": "0", "b": "1", "n": "4"}
+    },
+    {
+      "label": "Ej 8 · ∫√(1+x³)dx [0,2]",
+      "enunciado": "Calcule ∫₀² √(1+x³) dx con n=8 subintervalos.",
+      "params": {"funcion": "sqrt(1 + x**3)", "a": "0", "b": "2", "n": "8"}
+    },
+    {
+      "label": "Ej 9 · ∫cos(x²)dx [0,1]",
+      "enunciado": "Calcule ∫₀¹ cos(x²) dx con n=6 subintervalos.",
+      "params": {"funcion": "cos(x**2)", "a": "0", "b": "1", "n": "6"}
+    },
+    {
+      "label": "Ej 10 · ∫x·sin(x)dx [0,π]",
+      "enunciado": "Calcule ∫₀^π x·sin(x) dx con n=8. Exacta: sin(x)−x·cos(x).",
+      "params": {"funcion": "x * sin(x)", "a": "0", "b": "3.14159", "n": "8", "exacta": "sin(x) - x*cos(x)"}
+    }
+  ],
+  "montecarlo": [
+    {
+      "label": "Ej 2 · ∫e^(−x²)dx IC 99.7%",
+      "enunciado": "Estime ∫₀¹ e^(−x²) dx con Monte Carlo (n=10000 puntos, IC 99.7%).",
+      "params": {"funcion": "exp(-x**2)", "a": "0", "b": "1", "n": "10000", "confianza": "0.997"}
+    },
+    {
+      "label": "Ej 3 · ∫sin(x)dx IC 95%",
+      "enunciado": "Estime ∫₀^π sin(x) dx con Monte Carlo (n=10000 puntos, IC 95%).",
+      "params": {"funcion": "sin(x)", "a": "0", "b": "3.14159", "n": "10000", "confianza": "0.95"}
+    },
+    {
+      "label": "Ej 4 · ∫√(1+x³)dx",
+      "enunciado": "Estime ∫₀² √(1+x³) dx con Monte Carlo (n=50000 puntos, IC 95%).",
+      "params": {"funcion": "sqrt(1 + x**3)", "a": "0", "b": "2", "n": "50000", "confianza": "0.95"}
+    },
+    {
+      "label": "Ej 5 · ∫e^x dx [0,2]",
+      "enunciado": "Estime ∫₀² eˣ dx con Monte Carlo (n=10000 puntos, IC 90%). Exacta: e²−1≈6.389.",
+      "params": {"funcion": "exp(x)", "a": "0", "b": "2", "n": "10000", "confianza": "0.9"}
+    },
+    {
+      "label": "Ej 8 · ∫cos(x²)dx",
+      "enunciado": "Estime ∫₀¹ cos(x²) dx con Monte Carlo (n=20000 puntos, IC 95%).",
+      "params": {"funcion": "cos(x**2)", "a": "0", "b": "1", "n": "20000", "confianza": "0.95"}
+    }
+  ],
+  "montecarlo_pi": [
+    {
+      "label": "Ej 1 · Estimar π con n=50000",
+      "enunciado": "Use el método de Monte Carlo para estimar π lanzando n=50000 puntos aleatorios en el cuadrado [−1,1]².",
+      "params": {"n": "50000"}
+    },
+    {
+      "label": "Estimar π con n=100000",
+      "enunciado": "Use el método de Monte Carlo para estimar π lanzando n=100000 puntos. Compare el error relativo.",
+      "params": {"n": "100000"}
+    }
+  ],
+  "montecarlo_rechazo": [
+    {
+      "label": "Ej 10 · Rechazo: sin(x) [0,π]",
+      "enunciado": "Use método de rechazo para estimar el área bajo f(x)=sin(x) en [0,π]. Use y_max=1.1 y n=10000 puntos.",
+      "params": {"funcion": "sin(x)", "a": "0", "b": "3.14159", "y_max": "1.1", "n": "10000"}
+    },
+    {
+      "label": "Rechazo: e^(−x²) [0,2]",
+      "enunciado": "Use método de rechazo para estimar el área bajo f(x)=e^(−x²) en [0,2]. Use y_max=1.05.",
+      "params": {"funcion": "exp(-x**2)", "a": "0", "b": "2", "y_max": "1.05", "n": "10000"}
+    }
+  ],
+  "montecarlo_doble": [
+    {
+      "label": "Ej 6 · ∫∫(x²+y²)dxdy [0,1]²",
+      "enunciado": "Estime ∫₀¹∫₀¹ (x²+y²) dx dy con Monte Carlo (n=100000). Exacta: 2/3≈0.6667.",
+      "params": {"funcion_xy": "x**2 + y**2", "ax": "0", "bx": "1", "ay": "0", "by": "1", "n": "100000"}
+    },
+    {
+      "label": "Ej 7 · ∫∫e^(x+y)dxdy [0,1]²",
+      "enunciado": "Estime ∫₀¹∫₀¹ e^(x+y) dx dy con Monte Carlo (n=100000). Exacta: (e−1)²≈2.952.",
+      "params": {"funcion_xy": "exp(x + y)", "ax": "0", "bx": "1", "ay": "0", "by": "1", "n": "100000"}
+    }
+  ],
+  "edo": [
+    {
+      "label": "Ej 1 · dy/dt=y, y(0)=1",
+      "enunciado": "Resuelva dy/dt=y con y(0)=1, h=0.1 de t=0 a t=1 con Euler, Heun y RK4. Exacta: y=eᵗ.",
+      "params": {"funcion": "y", "y0": "1", "x0": "0", "xf": "1", "h": "0.1", "exacta": "exp(t)"}
+    },
+    {
+      "label": "Ej 2 · dy/dt=y+t², y(0)=1",
+      "enunciado": "Resuelva dy/dt=y+t² con y(0)=1, h=0.25 de t=0 a t=1 con Euler, Heun y RK4.",
+      "params": {"funcion": "y + t**2", "y0": "1", "x0": "0", "xf": "1", "h": "0.25"}
+    },
+    {
+      "label": "Ej 3 · dy/dt=y·sin(t), y(0)=2",
+      "enunciado": "Resuelva dy/dt=y·sin(t) con y(0)=2, h=0.314 de t=0 a t=π.",
+      "params": {"funcion": "y * sin(t)", "y0": "2", "x0": "0", "xf": "3.14159", "h": "0.314"}
+    },
+    {
+      "label": "Ej 4 · dy/dt=−y+t, y(0)=0",
+      "enunciado": "Resuelva dy/dt=−y+t con y(0)=0, h=0.2 de t=0 a t=1. Exacta: y=t−1+e^(−t).",
+      "params": {"funcion": "-y + t", "y0": "0", "x0": "0", "xf": "1", "h": "0.2", "exacta": "t - 1 + exp(-t)"}
+    },
+    {
+      "label": "Ej 5 · dy/dt=2t, y(0)=0",
+      "enunciado": "Resuelva dy/dt=2t con y(0)=0, h=0.2 de t=0 a t=1. Exacta: y=t².",
+      "params": {"funcion": "2*t", "y0": "0", "x0": "0", "xf": "1", "h": "0.2", "exacta": "t**2"}
+    },
+    {
+      "label": "Ej 6 · dy/dt=y−t²+1, y(0)=0.5",
+      "enunciado": "Resuelva dy/dt=y−t²+1 con y(0)=0.5, h=0.2 de t=0 a t=1. Exacta: y=(t+1)²−0.5·eᵗ.",
+      "params": {"funcion": "y - t**2 + 1", "y0": "0.5", "x0": "0", "xf": "1", "h": "0.2", "exacta": "(t+1)**2 - 0.5*exp(t)"}
+    },
+    {
+      "label": "Ej 7 · dy/dt=−2y, y(0)=1",
+      "enunciado": "Resuelva dy/dt=−2y con y(0)=1, h=0.1 de t=0 a t=1. Exacta: y=e^(−2t).",
+      "params": {"funcion": "-2*y", "y0": "1", "x0": "0", "xf": "1", "h": "0.1", "exacta": "exp(-2*t)"}
+    },
+    {
+      "label": "Ej 8 · RK4 dy/dt=y, h=0.5",
+      "enunciado": "RK4 tabla detallada: dy/dt=y con y(0)=1, h=0.5. Activar checkbox 'Tabla k₁…k₄'.",
+      "params": {"funcion": "y", "y0": "1", "x0": "0", "xf": "2", "h": "0.5", "exacta": "exp(t)"}
+    },
+    {
+      "label": "Ej 9 · dy/dt=t²−y, y(0)=0",
+      "enunciado": "Resuelva dy/dt=t²−y con y(0)=0, h=0.25 de t=0 a t=1.",
+      "params": {"funcion": "t**2 - y", "y0": "0", "x0": "0", "xf": "1", "h": "0.25"}
+    },
+    {
+      "label": "Ej 10 · oscilador dy/dt=cos(t)−y",
+      "enunciado": "Resuelva dy/dt=cos(t)−y con y(0)=0, h=0.2 de t=0 a t=2π.",
+      "params": {"funcion": "cos(t) - y", "y0": "0", "x0": "0", "xf": "6.283", "h": "0.2"}
+    }
+  ],
+  "sistemas_lineales": [
+    {
+      "label": "Nodo inestable · A=[[1,0],[0,1]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[1,0],[0,1]]. Clasifique el punto de equilibrio y trace el diagrama de fase.",
+      "params": {"a11": "1", "a12": "0", "a21": "0", "a22": "1"}
+    },
+    {
+      "label": "Centro · A=[[0,−1],[1,0]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[0,−1],[1,0]]. Clasifique el equilibrio.",
+      "params": {"a11": "0", "a12": "-1", "a21": "1", "a22": "0"}
+    },
+    {
+      "label": "Silla · A=[[1,0],[0,−1]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[1,0],[0,−1]]. ¿Es estable?",
+      "params": {"a11": "1", "a12": "0", "a21": "0", "a22": "-1"}
+    },
+    {
+      "label": "Espiral estable · A=[[−1,−1],[1,−1]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[−1,−1],[1,−1]]. Identifique el tipo de espiral.",
+      "params": {"a11": "-1", "a12": "-1", "a21": "1", "a22": "-1"}
+    },
+    {
+      "label": "Nodo estable · A=[[−2,0],[0,−3]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[−2,0],[0,−3]]. Ambos autovalores negativos.",
+      "params": {"a11": "-2", "a12": "0", "a21": "0", "a22": "-3"}
+    },
+    {
+      "label": "Nodo inest. irrepetido · A=[[1,1],[0,2]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[1,1],[0,2]]. Autovalores reales distintos positivos.",
+      "params": {"a11": "1", "a12": "1", "a21": "0", "a22": "2"}
+    },
+    {
+      "label": "Espiral inestable · A=[[1,−2],[2,1]]",
+      "enunciado": "Analice el sistema Ẋ=AX con A=[[1,−2],[2,1]]. Parte real positiva.",
+      "params": {"a11": "1", "a12": "-2", "a21": "2", "a22": "1"}
+    },
+    {
+      "label": "Ej 11 · A=[[1,−2],[1,1]]",
+      "enunciado": "Clasifique el punto crítico del sistema ẋ=x−2y, ẏ=x+y.",
+      "params": {"a11": "1", "a12": "-2", "a21": "1", "a22": "1"}
+    },
+    {
+      "label": "Ej 14 · A=[[6,−1],[5,4]]",
+      "enunciado": "Clasifique el punto crítico del sistema ẋ=6x−y, ẏ=5x+4y.",
+      "params": {"a11": "6", "a12": "-1", "a21": "5", "a22": "4"}
+    },
+    {
+      "label": "Degenerado · A=[[2,1],[0,2]]",
+      "enunciado": "Analice el sistema con A=[[2,1],[0,2]]. Autovalor repetido con nodo impropio.",
+      "params": {"a11": "2", "a12": "1", "a21": "0", "a22": "2"}
+    }
+  ],
+  "no_lineales": [
+    {
+      "label": "Lotka-Volterra",
+      "enunciado": "Analice el sistema depredador-presa de Lotka-Volterra: ẋ=x(2−y), ẏ=y(x−1). Halle equilibrios.",
+      "params": {"fx": "x*(2-y)", "gy": "y*(x-1)"}
+    },
+    {
+      "label": "Vórtice disipativo",
+      "enunciado": "Analice el sistema ẋ=−y−x(x²+y²), ẏ=x−y(x²+y²). Clasifique el equilibrio en el origen.",
+      "params": {"fx": "-y - x*(x**2+y**2)", "gy": "x - y*(x**2+y**2)"}
+    },
+    {
+      "label": "Competencia 2 especies",
+      "enunciado": "Analice el modelo de competencia: ẋ=x(2−x−y), ẏ=y(3−2x−y). Halle todos los equilibrios.",
+      "params": {"fx": "x*(2-x-y)", "gy": "y*(3-2*x-y)"}
+    },
+    {
+      "label": "Reacción química",
+      "enunciado": "Analice el sistema de reacción: ẋ=y−x², ẏ=1−y. Halle equilibrios y clasifíquelos.",
+      "params": {"fx": "y - x**2", "gy": "1 - y"}
+    },
+    {
+      "label": "Van der Pol μ=1",
+      "enunciado": "Analice el oscilador de Van der Pol: ẋ=y, ẏ=y(1−x²)−x con μ=1.",
+      "params": {"fx": "y", "gy": "y*(1-x**2) - x"}
+    },
+    {
+      "label": "Péndulo no lineal",
+      "enunciado": "Analice el péndulo no lineal: ẋ=y, ẏ=−sin(x)−0.5y. Halle los equilibrios.",
+      "params": {"fx": "y", "gy": "-sin(x) - 0.5*y"}
+    }
+  ],
+  "bifurcaciones": [
+    {
+      "label": "Transcrítica · ẋ=rx−x²",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=rx−x². Identifique el tipo de bifurcación.",
+      "params": {"funcion": "r*x - x**2", "r_min": "-2", "r_max": "2"}
+    },
+    {
+      "label": "Pitchfork supercrítica · ẋ=rx−x³",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=rx−x³. Clasifique la bifurcación.",
+      "params": {"funcion": "r*x - x**3", "r_min": "-2", "r_max": "2"}
+    },
+    {
+      "label": "Silla-nodo · ẋ=r+x²",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=r+x². ¿Cuántos equilibrios hay para r<0 y r>0?",
+      "params": {"funcion": "r + x**2", "r_min": "-2", "r_max": "2"}
+    },
+    {
+      "label": "Pitchfork subcrítica · ẋ=rx+x³",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=rx+x³. Compare con la pitchfork supercrítica.",
+      "params": {"funcion": "r*x + x**3", "r_min": "-2", "r_max": "2"}
+    },
+    {
+      "label": "Silla-nodo · ẋ=r−x²",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=r−x². Identifique las ramas de equilibrio.",
+      "params": {"funcion": "r - x**2", "r_min": "-2", "r_max": "2"}
+    },
+    {
+      "label": "ẋ=r−x+x³",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=r−x+x³. ¿Cuántas bifurcaciones aparecen?",
+      "params": {"funcion": "r - x + x**3", "r_min": "-2", "r_max": "2"}
+    },
+    {
+      "label": "ẋ=rx−x²+x³",
+      "enunciado": "Grafique el diagrama de bifurcación de ẋ=rx−x²+x³.",
+      "params": {"funcion": "r*x - x**2 + x**3", "r_min": "-2", "r_max": "2"}
+    }
+  ]
+}

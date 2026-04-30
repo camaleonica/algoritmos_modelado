@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelado y Simulación — UADE 3.1.025</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav id="sidebar">
+    <div class="nav-header">
+      <span class="nav-app-title">Mod &amp; Sim</span>
+      <span class="nav-app-sub">UADE 3.1.025 · Texto: Cáceres, Fund. Mod. y Simul. (2ª ed. 2026)</span>
+    </div>
+    <span class="nav-section-label">Cap. I</span>
+    <a href="#" class="nav-link active" data-section="raices"><span class="nav-dot"></span> Raíces</a>
+    <a href="#" class="nav-link" data-section="interpolacion"><span class="nav-dot"></span> Interpolación</a>
+    <a href="#" class="nav-link" data-section="integracion"><span class="nav-dot"></span> Integración</a>
+    <a href="#" class="nav-link" data-section="montecarlo"><span class="nav-dot"></span> Monte Carlo</a>
+    <a href="#" class="nav-link" data-section="edo"><span class="nav-dot"></span> EDO / RK4</a>
+    <span class="nav-section-label">Cap. II</span>
+    <a href="#" class="nav-link" data-section="sistemas"><span class="nav-dot"></span> Sist. lineales 2D</a>
+    <a href="#" class="nav-link" data-section="nolineales"><span class="nav-dot"></span> No lineales</a>
+    <a href="#" class="nav-link" data-section="bifurcaciones"><span class="nav-dot"></span> Bifurcaciones</a>
+    <span class="nav-section-label">Guía</span>
+    <a href="#" class="nav-link" data-section="resueltos"><span class="nav-dot"></span> Ejercicios resueltos</a>
+    <div class="nav-footer">Prof. Ing. Omar J. Cáceres · Modelado y Simulación · UADE</div>
+  </nav>
+
+  <main id="content">
+    <!-- RAÍCES -->
+    <section id="sec-raices" class="section active">
+      <div class="topbar">
+        <h1 class="sec-title">Raíces de ecuaciones no lineales</h1>
+        <p class="sec-desc">Bisección, punto fijo con diagrama cobweb, aceleración de Aitken y Newton-Raphson con tangentes.</p>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-r-bis">Bisección</button>
+          <button type="button" class="tab-btn" data-tab="tab-r-pf">Punto fijo</button>
+          <button type="button" class="tab-btn" data-tab="tab-r-ak">Aitken</button>
+          <button type="button" class="tab-btn" data-tab="tab-r-nw">Newton-Raphson</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <div id="tab-r-bis" class="tab-content active">
+            <form id="form-biseccion" autocomplete="off">
+              <div class="field"><span class="field-label">f(x)</span><input class="field-input" name="funcion" placeholder="sqrt(x)-cos(x)"></div>
+              <div class="row-2">
+                <div class="field"><span class="field-label">a</span><input class="field-input" name="a" type="text" value="0"></div>
+                <div class="field"><span class="field-label">b</span><input class="field-input" name="b" type="text" value="1"></div>
+              </div>
+              <div class="field"><span class="field-label">Tolerancia</span><input class="field-input" name="tolerancia" value="1e-3"></div>
+              <button type="submit" class="btn-primary">Resolver</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-raices_biseccion"></div>
+            </form>
+          </div>
+          <div id="tab-r-pf" class="tab-content">
+            <form id="form-punto-fijo">
+              <div class="field"><span class="field-label">g(x)</span><input class="field-input" name="funcion_g" placeholder="exp(-x)"></div>
+              <div class="field"><span class="field-label">x₀</span><input class="field-input" name="x0" value="1"></div>
+              <div class="field"><span class="field-label">Tolerancia</span><input class="field-input" name="tolerancia" value="1e-6"></div>
+              <button type="submit" class="btn-primary">Resolver</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-raices_puntofijo"></div>
+            </form>
+          </div>
+          <div id="tab-r-ak" class="tab-content">
+            <form id="form-aitken">
+              <div class="field"><span class="field-label">g(x)</span><input class="field-input" name="funcion_g" placeholder="cos(x)"></div>
+              <div class="field"><span class="field-label">x₀</span><input class="field-input" name="x0" value="0.5"></div>
+              <div class="field"><span class="field-label">Tolerancia</span><input class="field-input" name="tolerancia" value="1e-6"></div>
+              <button type="submit" class="btn-primary">Resolver</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-raices_aitken"></div>
+            </form>
+          </div>
+          <div id="tab-r-nw" class="tab-content">
+            <form id="form-newton">
+              <div class="field"><span class="field-label">f(x)</span><input class="field-input" name="funcion" placeholder="x**3-2*x-5"></div>
+              <div class="field"><span class="field-label">x₀</span><input class="field-input" name="x0" value="1.5"></div>
+              <div class="row-2">
+                <div class="field"><span class="field-label">Tol.</span><input class="field-input" name="tolerancia" value="1e-6"></div>
+                <div class="field"><span class="field-label">h deriv.</span><input class="field-input" name="h_deriv" value="1e-5"></div>
+              </div>
+              <button type="submit" class="btn-primary">Resolver</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-raices_newton"></div>
+            </form>
+          </div>
+          <div class="hint-box">Intervalo [a,b] con cambio de signo para bisección. Punto fijo: x=g(x).</div>
+        </div>
+        <div class="panel-right">
+          <div id="enunc-raices" class="enunciado-box" style="display:none;"></div>
+          <div id="err-raices" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Resultado</div><div class="result-value" id="res-raices">—</div><div class="result-info" id="info-raices"></div></div>
+          <div class="table-wrap"><table class="iter" id="table-raices"></table></div>
+          <div class="chart-box"><div class="chart-title">Gráfico</div><div class="chart-inner" id="plot-raices"></div></div>
+          <div id="proc-raices" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento paso a paso</div>
+            <div class="proc-steps" id="proc-steps-raices"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERPOLACIÓN -->
+    <section id="sec-interpolacion" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Interpolación y diferencias finitas</h1>
+        <p class="sec-desc">Lagrange, derivadas por diferencias finitas y derivación sobre tabla discreta.</p>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-i-lg">Lagrange</button>
+          <button type="button" class="tab-btn" data-tab="tab-i-df">Dif. finitas</button>
+          <button type="button" class="tab-btn" data-tab="tab-i-dt">Derivar tabla</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <div id="tab-i-lg" class="tab-content active">
+            <form id="form-lagrange">
+              <div class="field"><span class="field-label">xᵢ (coma)</span><input class="field-input" name="x_datos" value="0, 1, 2"></div>
+              <div class="field"><span class="field-label">yᵢ (coma)</span><input class="field-input" name="y_datos" value="1, 2, 5"></div>
+              <div class="field"><span class="field-label">x eval</span><input class="field-input" name="x_eval" value="1.5"></div>
+              <button type="submit" class="btn-primary">Calcular</button>
+              <div class="chips" id="chips-interpolacion_lagrange"></div>
+            </form>
+          </div>
+          <div id="tab-i-df" class="tab-content">
+            <form id="form-diferencias">
+              <div class="field"><span class="field-label">f(x)</span><input class="field-input" name="funcion" value="sin(x)"></div>
+              <div class="row-2">
+                <div class="field"><span class="field-label">x</span><input class="field-input" name="x" value="0.7854"></div>
+                <div class="field"><span class="field-label">h</span><input class="field-input" name="h" value="0.01"></div>
+              </div>
+              <button type="submit" class="btn-primary">Calcular</button>
+              <div class="chips" id="chips-interpolacion_df"></div>
+            </form>
+          </div>
+          <div id="tab-i-dt" class="tab-content">
+            <form id="form-deriv-tabla">
+              <div class="field"><span class="field-label">tᵢ (coma)</span><input class="field-input" name="t_datos" placeholder="0,1,2,..."></div>
+              <div class="field"><span class="field-label">xᵢ (coma)</span><input class="field-input" name="x_datos" placeholder="..."></div>
+              <button type="submit" class="btn-primary">Derivar</button>
+              <div class="chips" id="chips-interpolacion_tabla"></div>
+            </form>
+          </div>
+        </div>
+        <div class="panel-right">
+          <div id="enunc-interpolacion" class="enunciado-box" style="display:none;"></div>
+          <div id="err-interpolacion" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Salida</div><div class="result-value" id="res-interpolacion" style="font-size:14px;">—</div><div class="result-info" id="info-interpolacion"></div></div>
+          <div class="table-wrap"><table class="iter" id="table-interpolacion"></table></div>
+          <div class="chart-box"><div class="chart-title">Gráfico</div><div class="chart-inner" id="plot-interpolacion"></div></div>
+          <div id="proc-interpolacion" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento paso a paso</div>
+            <div class="proc-steps" id="proc-steps-interpolacion"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRACIÓN -->
+    <section id="sec-integracion" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Integración numérica</h1>
+        <p class="sec-desc">Reglas compuestas: trapecio, rectángulo medio, Simpson 1/3 y 3/8.</p>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <form id="form-integracion">
+            <div class="field"><span class="field-label">f(x)</span><input class="field-input" name="funcion" value="sin(x)"></div>
+            <div class="row-2">
+              <div class="field"><span class="field-label">a</span><input class="field-input" name="a" value="0"></div>
+              <div class="field"><span class="field-label">b</span><input class="field-input" name="b" value="3.1416"></div>
+            </div>
+            <div class="field"><span class="field-label">n (subintervalos)</span><input class="field-input" name="n" value="10"></div>
+            <div class="field"><span class="field-label">F(x) antiderivada (opcional)</span><input class="field-input" name="exacta" placeholder="-cos(x)"></div>
+            <div class="cb-row">
+              <label><input type="checkbox" class="int-m" value="trapecio" checked> Trapecio</label>
+              <label><input type="checkbox" class="int-m" value="rectangulo" checked> Rectángulo</label>
+              <label><input type="checkbox" class="int-m" value="simpson13" checked> Simpson 1/3</label>
+              <label><input type="checkbox" class="int-m" value="simpson38" checked> Simpson 3/8</label>
+            </div>
+            <button type="submit" class="btn-primary">Integrar</button>
+            <div class="chips" id="chips-integracion"></div>
+          </form>
+        </div>
+        <div class="panel-right">
+          <div id="enunc-integracion" class="enunciado-box" style="display:none;"></div>
+          <div id="err-integracion" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Tabla comparativa</div><div class="result-info" id="info-integracion"></div></div>
+          <div class="table-wrap"><table class="iter" id="table-integracion"></table></div>
+          <div class="chart-box"><div class="chart-title">f(x)</div><div class="chart-inner" id="plot-integracion"></div></div>
+          <div id="proc-integracion" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento paso a paso</div>
+            <div class="proc-steps" id="proc-steps-integracion"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTE CARLO -->
+    <section id="sec-montecarlo" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Monte Carlo</h1>
+        <p class="sec-desc">Integral por muestreo, π, rechazo e integral doble.</p>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-mc-i">Integral</button>
+          <button type="button" class="tab-btn" data-tab="tab-mc-pi">π</button>
+          <button type="button" class="tab-btn" data-tab="tab-mc-r">Rechazo</button>
+          <button type="button" class="tab-btn" data-tab="tab-mc-d">Doble</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <div id="tab-mc-i" class="tab-content active">
+            <form id="form-mc-int">
+              <div class="field"><span class="field-label">f(x)</span><input class="field-input" name="funcion" value="exp(-x**2)"></div>
+              <div class="row-2"><div class="field"><span class="field-label">a</span><input class="field-input" name="a" value="0"></div><div class="field"><span class="field-label">b</span><input class="field-input" name="b" value="1"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">n</span><input class="field-input" name="n" value="10000"></div><div class="field"><span class="field-label">confianza</span><input class="field-input" name="confianza" value="0.95"></div></div>
+              <div class="field"><span class="field-label">semilla (vacío=aleatorio)</span><input class="field-input" name="semilla" value=""></div>
+              <button type="submit" class="btn-primary">Calcular</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-montecarlo"></div>
+            </form>
+          </div>
+          <div id="tab-mc-pi" class="tab-content">
+            <form id="form-mc-pi">
+              <div class="field"><span class="field-label">n</span><input class="field-input" name="n" value="10000"></div>
+              <div class="field"><span class="field-label">semilla</span><input class="field-input" name="semilla" value=""></div>
+              <button type="submit" class="btn-primary">Estimar π</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-montecarlo_pi"></div>
+            </form>
+          </div>
+          <div id="tab-mc-r" class="tab-content">
+            <form id="form-mc-rechazo">
+              <div class="field"><span class="field-label">f(x)</span><input class="field-input" name="funcion" value="sin(x)"></div>
+              <div class="row-2"><div class="field"><span class="field-label">a</span><input class="field-input" name="a" value="0"></div><div class="field"><span class="field-label">b</span><input class="field-input" name="b" value="3.1416"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">y_max</span><input class="field-input" name="y_max" value="1.2"></div><div class="field"><span class="field-label">n</span><input class="field-input" name="n" value="8000"></div></div>
+              <div class="field"><span class="field-label">semilla</span><input class="field-input" name="semilla" value=""></div>
+              <button type="submit" class="btn-primary">Simular</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-montecarlo_rechazo"></div>
+            </form>
+          </div>
+          <div id="tab-mc-d" class="tab-content">
+            <form id="form-mc-doble">
+              <div class="field"><span class="field-label">f(x,y)</span><input class="field-input" name="funcion_xy" value="x**2 + y**2"></div>
+              <div class="row-2"><div class="field"><span class="field-label">ax</span><input class="field-input" name="ax" value="0"></div><div class="field"><span class="field-label">bx</span><input class="field-input" name="bx" value="1"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">ay</span><input class="field-input" name="ay" value="0"></div><div class="field"><span class="field-label">by</span><input class="field-input" name="by" value="1"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">n</span><input class="field-input" name="n" value="80000"></div><div class="field"><span class="field-label">semilla</span><input class="field-input" name="semilla" value=""></div></div>
+              <button type="submit" class="btn-primary">Integral doble</button>
+              <div class="card-label">Ejercicios TP</div>
+              <div class="chips" id="chips-montecarlo_doble"></div>
+            </form>
+          </div>
+        </div>
+        <div class="panel-right">
+          <div id="err-montecarlo" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Resultado</div><div class="result-value" id="res-montecarlo" style="font-size:15px;">—</div><div class="result-info" id="info-montecarlo"></div></div>
+          <div class="stats" id="stats-montecarlo"></div>
+          <div class="table-wrap"><table class="iter" id="table-montecarlo"></table></div>
+          <div class="chart-box"><div class="chart-title">Visualización</div><div class="chart-inner" id="plot-montecarlo"></div></div>
+          <div class="chart-box" id="wrap-mc-2" style="display:none;"><div class="chart-title">Secundario (si aplica)</div><div class="chart-inner" id="plot-montecarlo-2"></div></div>
+          <div id="proc-montecarlo" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento · base teórica O. J. Cáceres (2ª ed. 2026)</div>
+            <div class="proc-steps" id="proc-steps-montecarlo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDO -->
+    <section id="sec-edo" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Ecuaciones diferenciales ordinarias</h1>
+        <p class="sec-desc">dy/dt = f(t,y). Variables en la expresión: <code>t</code> y <code>y</code> (también podés usar x como alias de t).</p>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <form id="form-edo">
+            <div class="field"><span class="field-label">f(t,y)</span><input class="field-input" name="funcion" value="y + t**2"></div>
+            <div class="row-2"><div class="field"><span class="field-label">y₀</span><input class="field-input" name="y0" value="1"></div><div class="field"><span class="field-label">t₀</span><input class="field-input" name="x0" value="0"></div></div>
+            <div class="row-2"><div class="field"><span class="field-label">t final</span><input class="field-input" name="xf" value="1"></div><div class="field"><span class="field-label">h</span><input class="field-input" name="h" value="0.1"></div></div>
+            <div class="field"><span class="field-label">y(t) exacta (opcional)</span><input class="field-input" name="exacta" placeholder=""></div>
+            <div class="cb-row">
+              <label><input type="checkbox" name="me" value="euler" checked> Euler</label>
+              <label><input type="checkbox" name="me" value="heun" checked> Heun</label>
+              <label><input type="checkbox" name="me" value="rk4" checked> RK4</label>
+              <label><input type="checkbox" name="verbose_rk4" id="chk-verbose-rk4"> Tabla k₁…k₄</label>
+            </div>
+            <button type="submit" class="btn-primary">Resolver</button>
+            <div class="chips" id="chips-edo"></div>
+          </form>
+        </div>
+        <div class="panel-right">
+          <div id="enunc-edo" class="enunciado-box" style="display:none;"></div>
+          <div id="err-edo" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Resumen</div><div class="result-value" id="res-edo" style="font-size:13px;">—</div><div class="result-info" id="info-edo"></div></div>
+          <div class="table-wrap"><table class="iter" id="table-edo"></table></div>
+          <div class="chart-box"><div class="chart-title">Solución</div><div class="chart-inner" id="plot-edo"></div></div>
+          <div id="proc-edo" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento paso a paso</div>
+            <div class="proc-steps" id="proc-steps-edo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SISTEMAS LINEALES -->
+    <section id="sec-sistemas" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Sistemas lineales 2D · Ẋ = AX</h1>
+        <p class="sec-desc">Traza, determinante, autovalores y diagrama de fase.</p>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <form id="form-sistemas">
+            <div class="row-2"><div class="field"><span class="field-label">a₁₁</span><input class="field-input" name="a11" value="-1"></div><div class="field"><span class="field-label">a₁₂</span><input class="field-input" name="a12" value="-1"></div></div>
+            <div class="row-2"><div class="field"><span class="field-label">a₂₁</span><input class="field-input" name="a21" value="1"></div><div class="field"><span class="field-label">a₂₂</span><input class="field-input" name="a22" value="-1"></div></div>
+            <div class="field"><span class="field-label">t máx</span><input class="field-input" name="t_max" value="10"></div>
+            <div class="field"><span class="field-label">CI [JSON]</span><textarea class="field-input" name="condiciones_iniciales" rows="3">[[1,0],[-1,0],[0,1],[0,-1]]</textarea></div>
+            <button type="submit" class="btn-primary">Analizar</button>
+            <div class="chips" id="chips-sistemas_lineales"></div>
+          </form>
+        </div>
+        <div class="panel-right">
+          <div id="err-sistemas" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Clasificación</div><div class="result-value" id="res-sistemas" style="font-size:13px;">—</div><div class="result-info" id="info-sistemas"></div></div>
+          <div class="chart-box"><div class="chart-title">Diagrama de fase</div><div class="chart-inner" id="plot-sistemas"></div></div>
+          <div id="proc-sistemas" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento · sistemas lineales 2D (texto Cap. II)</div>
+            <div class="proc-steps" id="proc-steps-sistemas"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NO LINEALES -->
+    <section id="sec-nolineales" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Sistemas no lineales</h1>
+        <p class="sec-desc">ẋ=f(x,y), ẏ=g(x,y). Equilibrios, fase y Lyapunov.</p>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-nl-eq">Equilibrios</button>
+          <button type="button" class="tab-btn" data-tab="tab-nl-f">Fase</button>
+          <button type="button" class="tab-btn" data-tab="tab-nl-l">Lyapunov</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <div id="tab-nl-eq" class="tab-content active">
+            <form id="form-nl-eq">
+              <div class="field"><span class="field-label">ẋ = f</span><input class="field-input" name="fx" value="x*(2-y)"></div>
+              <div class="field"><span class="field-label">ẏ = g</span><input class="field-input" name="gy" value="y*(x-1)"></div>
+              <div class="row-2"><div class="field"><span class="field-label">x min</span><input class="field-input" name="x_min" value="-4"></div><div class="field"><span class="field-label">x max</span><input class="field-input" name="x_max" value="4"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">y min</span><input class="field-input" name="y_min" value="-4"></div><div class="field"><span class="field-label">y max</span><input class="field-input" name="y_max" value="4"></div></div>
+              <button type="submit" class="btn-primary">Buscar equilibrios</button>
+              <div class="chips" id="chips-no_lineales"></div>
+            </form>
+          </div>
+          <div id="tab-nl-f" class="tab-content">
+            <form id="form-nl-fase">
+              <div class="field"><span class="field-label">ẋ</span><input class="field-input" name="fx" value="x*(2-y)"></div>
+              <div class="field"><span class="field-label">ẏ</span><input class="field-input" name="gy" value="y*(x-1)"></div>
+              <div class="row-2"><div class="field"><span class="field-label">x min</span><input class="field-input" name="x_min" value="-4"></div><div class="field"><span class="field-label">x max</span><input class="field-input" name="x_max" value="4"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">y min</span><input class="field-input" name="y_min" value="-4"></div><div class="field"><span class="field-label">y max</span><input class="field-input" name="y_max" value="4"></div></div>
+              <button type="submit" class="btn-primary">Trayectorias</button>
+            </form>
+          </div>
+          <div id="tab-nl-l" class="tab-content">
+            <form id="form-nl-lyap">
+              <div class="field"><span class="field-label">V(x,y)</span><input class="field-input" name="V" value="x**2 + y**2"></div>
+              <div class="field"><span class="field-label">ẋ</span><input class="field-input" name="fx" value="-y - x*(x**2+y**2)"></div>
+              <div class="field"><span class="field-label">ẏ</span><input class="field-input" name="gy" value="x - y*(x**2+y**2)"></div>
+              <button type="submit" class="btn-primary">Calcular V̇</button>
+            </form>
+          </div>
+        </div>
+        <div class="panel-right">
+          <div id="err-nolineales" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Salida</div><div class="result-value" id="res-nolineales" style="font-size:13px;">—</div><div class="result-info" id="info-nolineales"></div></div>
+          <div class="table-wrap"><table class="iter" id="table-nolineales"></table></div>
+          <div class="chart-box"><div class="chart-title">Gráfico</div><div class="chart-inner" id="plot-nolineales"></div></div>
+          <div id="proc-nolineales" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento · sistemas no lineales (texto Cap. II)</div>
+            <div class="proc-steps" id="proc-steps-nolineales"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIFURCACIONES -->
+    <section id="sec-bifurcaciones" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Bifurcaciones y Lorenz</h1>
+        <p class="sec-desc">Diagrama 1D ẋ=f(x,r), atractor de Lorenz y ciclo límite.</p>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-bif-1">Diagrama 1D</button>
+          <button type="button" class="tab-btn" data-tab="tab-bif-l">Lorenz</button>
+          <button type="button" class="tab-btn" data-tab="tab-bif-c">Ciclo límite</button>
+        </div>
+      </div>
+      <div class="body">
+        <div class="panel-left">
+          <div id="tab-bif-1" class="tab-content active">
+            <form id="form-bif-1d">
+              <div class="field"><span class="field-label">f(x,r) — ẋ</span><input class="field-input" name="funcion" value="r*x - x**2"></div>
+              <div class="row-2"><div class="field"><span class="field-label">r min</span><input class="field-input" name="r_min" value="-2"></div><div class="field"><span class="field-label">r max</span><input class="field-input" name="r_max" value="2"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">n_r</span><input class="field-input" name="n_r" value="300"></div><div class="field"><span class="field-label">x∈[lo,hi]</span><input class="field-input" name="x_rango" value="-3,3" placeholder="-3,3"></div></div>
+              <button type="submit" class="btn-primary">Continuación</button>
+              <div class="chips" id="chips-bifurcaciones"></div>
+            </form>
+          </div>
+          <div id="tab-bif-l" class="tab-content">
+            <form id="form-lorenz">
+              <div class="row-2"><div class="field"><span class="field-label">σ</span><input class="field-input" name="sigma" value="10"></div><div class="field"><span class="field-label">ρ</span><input class="field-input" name="rho" value="28"></div></div>
+              <div class="row-2"><div class="field"><span class="field-label">β</span><input class="field-input" name="beta" value="2.6667"></div><div class="field"><span class="field-label">t max</span><input class="field-input" name="t_max" value="50"></div></div>
+              <div class="row-3"><div class="field"><span class="field-label">x₀</span><input class="field-input" name="x0" value="1"></div><div class="field"><span class="field-label">y₀</span><input class="field-input" name="y0" value="1"></div><div class="field"><span class="field-label">z₀</span><input class="field-input" name="z0" value="1"></div></div>
+              <div class="field"><span class="field-label">puntos</span><input class="field-input" name="n_puntos" value="4000"></div>
+              <button type="submit" class="btn-primary">Simular Lorenz</button>
+              <div class="hint-box">Presets: ρ=10 estable · ρ≈24.74 Hopf · ρ=28 caótico</div>
+            </form>
+          </div>
+          <div id="tab-bif-c" class="tab-content">
+            <form id="form-ciclo">
+              <div class="field"><span class="field-label">ẋ</span><input class="field-input" name="fx" value="y + x*(1-x**2-y**2)"></div>
+              <div class="field"><span class="field-label">ẏ</span><input class="field-input" name="gy" value="-x + y*(1-x**2-y**2)"></div>
+              <div class="row-2"><div class="field"><span class="field-label">r interno</span><input class="field-input" name="r_interno" value="0.5"></div><div class="field"><span class="field-label">r externo</span><input class="field-input" name="r_externo" value="2"></div></div>
+              <button type="submit" class="btn-primary">Simular</button>
+            </form>
+          </div>
+        </div>
+        <div class="panel-right">
+          <div id="err-bifurcaciones" class="error-msg" style="display:none;"></div>
+          <div class="card"><div class="result-label">Info</div><div class="result-value" id="res-bifurcaciones" style="font-size:13px;">—</div><div class="result-info" id="info-bifurcaciones"></div></div>
+          <div class="chart-box"><div class="chart-title">Principal</div><div class="chart-inner" id="plot-bifurcaciones"></div></div>
+          <div class="chart-box" id="wrap-bif-2" style="display:none;"><div class="chart-title">x(t), y(t), z(t) — Lorenz</div><div class="chart-inner" id="plot-bifurcaciones-2"></div></div>
+          <div id="proc-bifurcaciones" class="proc-panel" style="display:none;">
+            <div class="proc-header">Procedimiento · bifurcaciones / Lorenz (texto Cap. II)</div>
+            <div class="proc-steps" id="proc-steps-bifurcaciones"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EJERCICIOS RESUELTOS -->
+    <section id="sec-resueltos" class="section">
+      <div class="topbar">
+        <h1 class="sec-title">Ejercicios resueltos</h1>
+        <p class="sec-desc">Guías paso a paso y criterios de resolución. Desplegá «Solución guiada» en cada tarjeta. El botón «Abrir en simulador» carga los mismos datos en la herramienta correspondiente para ver tablas y gráficos.</p>
+      </div>
+      <div class="body body-resueltos">
+        <div id="resueltos-mount" class="resueltos-scroll"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

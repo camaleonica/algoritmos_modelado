@@ -1,0 +1,239 @@
+[
+  {
+    "grupo": "Cap. I · Raíces (libro PDF pp. 8–19)",
+    "items": [
+      {
+        "chip_key": "raices_biseccion",
+        "tema": "Bisección",
+        "ref_pdf": "«Fundamentos de Modelado y Simulación», Cáceres, 2ª ed. · Cap. I · Búsqueda binaria / Bolzano — índice PDF pp. 8–10.",
+        "label": "√x − cos(x) = 0 en [0, 1], tol = 10⁻³",
+        "enunciado": "Aplique bisección para hallar la raíz de f(x) = √x − cos(x) en [0, 1] con tolerancia 10⁻³.",
+        "solucion": "1) Verificar intervalo con cambio de signo entre extremos admisibles (evaluar f en máquina). \n\n2) Iterar c=(a+b)/2 y actualizar el semintervalo donde sigue el cambio de signo (Teorema del valor intermedio / enfoque del libro pp. 8–10).\n\n3) Parada por |b−a|<tol o por |f(c)|.\n\n4) El valor converge cerca de x≈0,86; contrastá iteraciones con la tabla de la app.",
+        "params": {"funcion": "sqrt(x) - cos(x)", "a": "0", "b": "1", "tolerancia": "1e-3"}
+      },
+      {
+        "chip_key": "raices_puntofijo",
+        "tema": "Punto fijo",
+        "ref_pdf": "Cap. I · Método del punto fijo — índice PDF pp. 11–12.",
+        "label": "g(x) = e^(−x), ecuación e^(−x) − x = 0",
+        "enunciado": "Use iteración x_{k+1}=g(x_k) con g(x)=e^(−x) y x₀=0,5 para aproximar la solución de e^(−x)=x.",
+        "solucion": "La raíz satisface x=e^(−x) ⇔ punto fijo de g.\n\nCondición típica de convergencia local: |g'(α)|<1 en la raíz α (ver desarrollo del libro sobre contracción / derivada en pp. 11–12).\n\nIterá hasta |x_{k+1}−x_k|<tol; compará rapidez con Newton en el mismo punto.",
+        "params": {"funcion_g": "exp(-x)", "x0": "0.5", "tolerancia": "1e-6"}
+      },
+      {
+        "chip_key": "raices_aitken",
+        "tema": "Aitken Δ²",
+        "ref_pdf": "Cap. I · Aceleración de Aitken — índice PDF pp. 13–14.",
+        "label": "Acelerar punto fijo con g(x) = cos(x)",
+        "enunciado": "Con la misma g(x)=cos(x) que en punto fijo, aplique el esquema Δ² de Aitken a partir de x₀=0,5.",
+        "solucion": "A partir de tres iterantes consecutivos del punto fijo, la fórmula de Aitken construye una sucesión que suele converger más rápido cuando el método original es lineal.\n\nSeguí la definición del libro (pp. 13–14) y compará cantidad de iteraciones respecto del punto fijo directo en la misma tolerancia.",
+        "params": {"funcion_g": "cos(x)", "x0": "0.5", "tolerancia": "1e-8"}
+      },
+      {
+        "chip_key": "raices_newton",
+        "tema": "Newton-Raphson",
+        "ref_pdf": "Cap. I · Newton–Raphson — índice PDF pp. 15–19.",
+        "label": "x³ − x − 1 = 0, x₀ = 1,5",
+        "enunciado": "Aplique Newton-Raphson a f(x)=x³−x−1=0 con x₀=1,5 y tolerancia 10⁻⁶.",
+        "solucion": "f'(x)=3x²−1. Iteración: x_{n+1}=x_n − f(x_n)/f'(x_n).\n\nCon buen x₀ la convergencia es cuadrática salvo casos singulares (véase hipótesis del libro).\n\nRaíz positiva ≈ 1,324718… Verificá |x_{n+1}−x_n| en la tabla.",
+        "params": {"funcion": "x**3 - x - 1", "x0": "1.5", "tolerancia": "1e-6"}
+      }
+    ]
+  },
+  {
+    "grupo": "Cap. I · Lagrange y diferencias (PDF pp. 20–26)",
+    "items": [
+      {
+        "chip_key": "interpolacion_lagrange",
+        "tema": "Lagrange",
+        "ref_pdf": "Cap. I · Polinomio interpolante de Lagrange — índice PDF pp. 20–23.",
+        "label": "Tabla numérica · valor en x = 0,3",
+        "enunciado": "Dados x=[0, 0,5, 1] e y=[1, 0,8825, 0,7652], estime f(0,3) por Lagrange.",
+        "solucion": "Construí L₀(x), L₁(x), L₂(x) de grado 2 asociados a los tres nodos.\n\nP(x)=Σ yᵢ Lᵢ(x). Evaluar P(0,3).\n\nInterpretación: mismo marco que los ejemplos tabulados del libro (pp. 20–23); el resultado debe coincidir con la app.",
+        "params": {"x_datos": "0, 0.5, 1", "y_datos": "1, 0.8825, 0.7652", "x_eval": "0.3"}
+      },
+      {
+        "chip_key": "interpolacion_lagrange",
+        "tema": "Lagrange",
+        "ref_pdf": "Cap. I · pp. 20–23.",
+        "label": "Datos sobre f(x)=x² en x = 1,5",
+        "enunciado": "Use Lagrange con x=[1,2,3], y=[1,4,9] para interpolar en x=1,5.",
+        "solucion": "Los datos son exactamente f(x)=x². El polinomio de grado ≤2 que pasa por tres puntos de una parábola es la parábola misma ⇒ P(1,5)=(1,5)²=2,25.\n\nPodés desarrollar L_j(x) como verificación simbólica (véase algebra en el libro).",
+        "params": {"x_datos": "1, 2, 3", "y_datos": "1, 4, 9", "x_eval": "1.5"}
+      },
+      {
+        "chip_key": "interpolacion_df",
+        "tema": "Diferencias finitas",
+        "ref_pdf": "Cap. I · Diferencias finitas — índice PDF pp. 24–26.",
+        "label": "f'(π/4) para f(x)=sin(x), h = 0,01",
+        "enunciado": "Aproxime f'(π/4) para f(x)=sin(x) con h=0,01 usando el esquema centrado del módulo.",
+        "solucion": "Exacta: cos(π/4)=√2/2.\n\nCentrada: (f(x+h)−f(x−h))/(2h), error O(h²) en la derivada.\n\nCompará con progresiva/regresiva (peor orden) según la discusión de error del libro.",
+        "params": {"funcion": "sin(x)", "x": "0.7854", "h": "0.01"}
+      },
+      {
+        "chip_key": "interpolacion_tabla",
+        "tema": "Derivar datos tabulados",
+        "ref_pdf": "Cap. I · Interpolación + interpretación cinemática de tablas — pp. 20–26 (aplicación).",
+        "label": "Posición discreta · velocidad y aceleración aproximadas",
+        "enunciado": "Dada la posición en x(t) tabulada en t=[0,1,2,3,4,5], obtenga derivadas discretas (interpretación física).",
+        "solucion": "A partir de datos (tᵢ, xᵢ), las derivadas en nodos internos pueden aproximarse con diferencias entre filas consecutivas o con el esquema que implementa la app sobre la tabla.\n\nRelacioná Δx/Δt con velocidad media entre tiempos; la segunda diferencia da idea de aceleración (capítulo de interpolación/diferencias).",
+        "params": {"t_datos": "0, 1, 2, 3, 4, 5", "x_datos": "0, 2, 8, 18, 32, 50"}
+      }
+    ]
+  },
+  {
+    "grupo": "Cap. I · Newton–Cotes / integración (PDF pp. 27–35)",
+    "items": [
+      {
+        "chip_key": "integracion",
+        "tema": "Trapecio · Simpson",
+        "ref_pdf": "Cap. I · Reglas de Newton–Cotes — índice PDF pp. 27–35.",
+        "label": "∫₀³ x² dx con n = 6 subintervalos",
+        "enunciado": "Calcule ∫₀³ x² dx con reglas compuestas y n=6. Compare con F(x)=x³/3.",
+        "solucion": "Exacto: 9.\n\nh=(3−0)/6. Evaluar f(x)=x² en nodos uniformes.\n\nTrapecio compuesto y Simpson 1/3 compuesto aplican las fórmulas del libro para sumar contribuciones por panel.",
+        "params": {"funcion": "x**2", "a": "0", "b": "3", "n": "6", "exacta": "x**3 / 3"}
+      },
+      {
+        "chip_key": "integracion",
+        "tema": "Newton–Cotes",
+        "ref_pdf": "Cap. I · pp. 27–35.",
+        "label": "∫₀^(π/2) (6 + 3 cos x) dx con n = 4",
+        "enunciado": "Integre numéricamente ∫₀^(π/2) (6+3cos x) dx con n=4; use antiderivada F(x)=6x+3sin(x) si la carga la app.",
+        "solucion": "Valor exacto: [6x+3sin(x)]₀^(π/2)=3π+3.\n\nCon n=4, armá los nodos en [0, π/2] y aplicá trapecio/Simpson según paridad de n en cada regla.\n\nContrastá filas de la tabla numérica con el valor exacto.",
+        "params": {"funcion": "6 + 3*cos(x)", "a": "0", "b": "1.5708", "n": "4", "exacta": "6*x + 3*sin(x)"}
+      },
+      {
+        "chip_key": "integracion",
+        "tema": "Newton–Cotes",
+        "ref_pdf": "Cap. I · pp. 27–35.",
+        "label": "∫₀^π sin(x) dx con n = 10",
+        "enunciado": "Integre ∫₀^π sin(x) dx con n=10 subintervalos. Exacta: −cos(x).",
+        "solucion": "Exacto: 2.\n\nReglas compuestas suman áreas de paneles; Simpson requiere n par para 1/3 compuesta completa.\n\nObservá cómo mejora el error al subir n (orden del método según exposición del libro).",
+        "params": {"funcion": "sin(x)", "a": "0", "b": "3.14159", "n": "10", "exacta": "-cos(x)"}
+      }
+    ]
+  },
+  {
+    "grupo": "Cap. I · Monte Carlo (PDF pp. 36–43)",
+    "items": [
+      {
+        "chip_key": "montecarlo",
+        "tema": "Integral 1D",
+        "ref_pdf": "Cap. I · Método de Monte Carlo — índice PDF pp. 36–43.",
+        "label": "∫₀¹ e^(−x²) dx e intervalo de confianza",
+        "enunciado": "Estime ∫₀¹ e^(−x²) dx por muestreo aleatorio con n grande e interprete el intervalo de confianza.",
+        "solucion": "Estimador: (b−a)·promedio de f(U_i) con U_i uniforme en [a,b].\n\nLa varianza muestral permite armar IC para el valor medio (basado en TCL / propagación del libro).\n\nRelación con erf(x) si comparás con tablas.",
+        "params": {"funcion": "exp(-x**2)", "a": "0", "b": "1", "n": "10000", "confianza": "0.95"}
+      },
+      {
+        "chip_key": "montecarlo_pi",
+        "tema": "Estimación de π",
+        "ref_pdf": "Cap. I · Monte Carlo geométrico — pp. 36–43.",
+        "label": "π por puntos aleatorios en el cuadrado",
+        "enunciado": "Explique cómo la proporción de puntos caídos en un cuarto de círculo estima π.",
+        "solucion": "Área cuarto de círculo unidad = π/4 sobre área del cuadrado [0,1]² igual a 1 ⇒ proporción→π/4.\n\nπ≈4·(éxitos/n). Mayor n ⇒ menor error estadístico típico.",
+        "params": {"n": "50000", "semilla": ""}
+      },
+      {
+        "chip_key": "montecarlo_rechazo",
+        "tema": "Rechazo",
+        "ref_pdf": "Cap. I · Monte Carlo — pp. 36–43.",
+        "label": "Área bajo sin(x) en [0, π] con rechazo",
+        "enunciado": "Estime ∫₀^π sin(x) dx por rechazo con rectángulo [0,π]×[0,y_max].",
+        "solucion": "Se muestrea (x,y) uniforme en el rectángulo; se cuentan y≤f(x)=sin(x).\n\nEl cociente áreas estima la integral (supuesto f acotada superiormente por y_max).\n\nExacto de la integral en [0,π] es 2 (verificación analítica).",
+        "params": {"funcion": "sin(x)", "a": "0", "b": "3.14159", "y_max": "1.1", "n": "15000"}
+      },
+      {
+        "chip_key": "montecarlo_doble",
+        "tema": "Integral doble",
+        "ref_pdf": "Cap. I · Monte Carlo en varias dimensiones — pp. 36–43.",
+        "label": "∫₀¹∫₀¹ (x² + y²) dx dy",
+        "enunciado": "Estime la integral doble sobre el cuadrado unidad; valor exacto 2/3.",
+        "solucion": "Estimador: volumen del prisma ≈ (área base)·promedio de f sobre muestras (x_i,y_i) uniformes en [0,1]².\n\nExacto ∫₀¹∫₀¹ x² dx dy + ∫₀¹∫₀¹ y² dx dy = 1/3+1/3 = 2/3.",
+        "params": {"funcion_xy": "x**2 + y**2", "ax": "0", "bx": "1", "ay": "0", "by": "1", "n": "80000"}
+      }
+    ]
+  },
+  {
+    "grupo": "Cap. I · EDO · Euler, Heun, RK4 (PDF pp. 44–50)",
+    "items": [
+      {
+        "chip_key": "edo",
+        "tema": "EDO · métodos de paso",
+        "ref_pdf": "Cap. I · Euler, Heun, Runge–Kutta 4 — índice PDF pp. 44–50.",
+        "label": "y' = y + t², y(0)=1",
+        "enunciado": "Integre dy/dt=y+t² con y(0)=1 hasta t=1 con paso h=0,1.",
+        "solucion": "Euler explícito: y_{n+1}=y_n+h f(t_n,y_n).\n\nRK4 combina k₁…k₄ como en el libro (pendientes auxiliares).\n\nSolución exacta de referencia: y(t)=2e^t − t² − 2t − 2 (podés cargarla en la app).",
+        "params": {"funcion": "y + t**2", "y0": "1", "x0": "0", "xf": "1", "h": "0.1", "exacta": "2*exp(t) - t**2 - 2*t - 2"}
+      },
+      {
+        "chip_key": "edo",
+        "tema": "EDO",
+        "ref_pdf": "Cap. I · pp. 44–50.",
+        "label": "y' = −2y, y(0)=1",
+        "enunciado": "Resuelva dy/dt=−2y con y(0)=1 en [0,1], h=0,1. Exacta y=e^(−2t).",
+        "solucion": "Problema lineal homogéneo; solución analítica y(t)=e^(−2t).\n\nEuler introduce amortiguamiento numérico adicional si h es grande (estabilidad paso a paso — tema relacionado al capítulo).\n\nRK4 suele aproximar mejor con mismo h.",
+        "params": {"funcion": "-2*y", "y0": "1", "x0": "0", "xf": "1", "h": "0.1", "exacta": "exp(-2*t)"}
+      },
+      {
+        "chip_key": "edo",
+        "tema": "EDO no autónomo",
+        "ref_pdf": "Cap. I · pp. 44–50.",
+        "label": "y' = y sin(t), y(0)=2 hasta t = π",
+        "enunciado": "Integre dy/dt=y·sin(t) con y(0)=2 hasta t=π.",
+        "solucion": "Separando variables o factor integrante: y(t)=2·exp(1−cos(t)).\n\nCompará Euler vs RK4 en la tabla respecto de la exacta cargada.",
+        "params": {"funcion": "y * sin(t)", "y0": "2", "x0": "0", "xf": "3.14159", "h": "0.314", "exacta": "2*exp(1 - cos(t))"}
+      }
+    ]
+  },
+  {
+    "grupo": "Cap. II · Lineales 2D, no lineales y bifurcaciones (PDF pp. 71–97)",
+    "items": [
+      {
+        "chip_key": "sistemas_lineales",
+        "tema": "Ẋ = AX · retrato de fase",
+        "ref_pdf": "Cap. II · Sistemas dinámicos lineales 2D — índice PDF pp. 79–90.",
+        "label": "Autovalores complejos · espiral estable",
+        "enunciado": "Analice Ẋ=AX con A=[[−1,−1],[1,−1]]: traza, determinante y tipo de órbitas.",
+        "solucion": "tr(A)=−2, det(A)=2 ⇒ λ²+2λ+2=0 ⇒ λ=−1±i.\n\nFoco espiral estable (parte real negativa).\n\nEl diagrama de fase de la app muestra espirales hacia el origen.",
+        "params": {"a11": "-1", "a12": "-1", "a21": "1", "a22": "-1", "t_max": "10", "condiciones_iniciales": "[[1,0],[-1,0],[0,1],[0,-1]]"}
+      },
+      {
+        "chip_key": "sistemas_lineales",
+        "tema": "Nodo estable diagonal",
+        "ref_pdf": "Cap. II · pp. 79–90.",
+        "label": "Dos autovalores reales negativos · nodo estable",
+        "enunciado": "Clasifique el origen para A=diag(−2,−3).",
+        "solucion": "λ₁=−2, λ₂=−3 (reales distintos <0) ⇒ nodo propio estable.\n\nLas trayectorias entran al origen sin espiralar (ejes principales según autovectores).\n\nVerificá en el diagrama de fase.",
+        "params": {"a11": "-2", "a12": "0", "a21": "0", "a22": "-3", "t_max": "8", "condiciones_iniciales": "[[1,1],[1,-1],[-1,1]]"}
+      },
+      {
+        "chip_key": "no_lineales",
+        "tema": "Equilibrios 2D",
+        "ref_pdf": "Cap. II · Sistemas no lineales — índice PDF pp. 95–97.",
+        "label": "Lotka–Volterra · puntos críticos",
+        "enunciado": "Para ẋ=x(2−y), ẏ=y(x−1), halle los equilibrios del primer cuadrante y discuta sentido local.",
+        "solucion": "Anular factores: (0,0), (2,0), (0,?) — para presa-depredador típico (x,y>0) aparece (1,2).\n\nJacobian en cada punto clasifica según parte real de autovalores (silla/nodo/foco).\n\nLa app lista ceros numéricos en el rango pedido; contrastá con el análisis manual.",
+        "params": {"fx": "x*(2-y)", "gy": "y*(x-1)", "x_min": "-1", "x_max": "4", "y_min": "-1", "y_max": "4"}
+      },
+      {
+        "chip_key": "bifurcaciones",
+        "tema": "Diagrama 1D ẋ = f(x,r)",
+        "ref_pdf": "Cap. II · Bifurcaciones — índice PDF pp. 71–74.",
+        "label": "Bifurcación transcrítica · ẋ = rx − x²",
+        "enunciado": "Explique cómo cambian los equilibrios de ẋ=rx−x² al variar r (diagrama bifurcación).",
+        "solucion": "Equilibrios: x=0 y x=r (para r≠0 ambos coexisten salvo degeneraciones).\n\nIntercambio de estabilidad típico de bifurcación transcriticum en r=0 según signo de derivadas ∂f/∂x.\n\nLa figura de continuación del módulo muestra ramas que se cruzan.",
+        "params": {"funcion": "r*x - x**2", "r_min": "-2", "r_max": "2", "n_r": "300", "x_rango": "-3,3"}
+      },
+      {
+        "chip_key": "bifurcaciones",
+        "tema": "Pitchfork supercrítica",
+        "ref_pdf": "Cap. II · pp. 71–74.",
+        "label": "ẋ = rx − x³",
+        "enunciado": "Identifique la bifurcación pitchfork en ẋ=rx−x³ al variar r.",
+        "solucion": "Para r≤0 solo x=0 es equilibrio (real); para r>0 aparecen tres raíces reales x=0, ±√r.\n\nSimetría impar en x ⇒ escenario tipo pitchfork supercrítico (rama central cambia estabilidad).\n\nContrastá curvas en el diagrama numérico.",
+        "params": {"funcion": "r*x - x**3", "r_min": "-1.5", "r_max": "1.5", "n_r": "280", "x_rango": "-2,2"}
+      }
+    ]
+  }
+]
